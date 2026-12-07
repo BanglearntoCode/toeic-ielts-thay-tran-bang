@@ -37,16 +37,14 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="logo" href="#top" aria-label="Về đầu trang">
-        <span class="logo-mark" aria-hidden="true">TB</span>
-        <span class="logo-text">
-          <span class="lt-a">IELTS/TOEIC</span> <span class="lt-b">Cùng thầy Trần Bằng</span>
-          <span class="logo-score">8.0/990</span>
-        </span>
+        <img class="logo-img" src="assets/img/logo.webp" width="368" height="128" alt="TOEIC Cùng thầy Bằng">
+        <span class="visually-hidden" data-brand-name></span>
       </a>
       <nav class="nav" id="nav" aria-label="Điều hướng chính">
                 <a href="#toeic">TOEIC</a>
         <a href="#ielts">IELTS</a>
         <a href="#giao-vien">Giáo viên</a>
+        <a href="#phan-hoi" data-nav-testimonials hidden>Phản hồi</a>
         <a href="#lien-he">Liên hệ</a>
         <a class="btn btn-primary nav-cta" data-consult href="#" target="_blank" rel="noopener">Đăng ký tư vấn</a>
       </nav>
@@ -61,7 +59,7 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow" data-hero-eyebrow></p>
+          <p class="audience"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-hero-audience></span></p>
           <h1 class="hero-title">
             <span class="hero-name" data-hero-name></span>
             <span class="hero-sub">Luyện thi IELTS &amp; TOEIC tại Hải Phòng</span>
@@ -160,8 +158,8 @@
     <section class="section" id="giao-vien">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Đội ngũ</p>
-          <h2>Đội ngũ giáo viên</h2>
+          <p class="eyebrow">Đội ngũ giáo viên</p>
+          <h2 data-brand-team></h2>
           <p>Bấm “Xem hồ sơ” để xem ảnh hồ sơ đầy đủ của từng giáo viên.</p>
         </div>
         <div class="teacher-grid" data-teachers></div>
@@ -240,6 +238,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
+      <img class="footer-logo" src="assets/img/logo.webp" width="368" height="128" alt="TOEIC Cùng thầy Bằng" loading="lazy">
       <p><strong data-brand-name></strong></p>
       <p data-address></p>
       <p>© <span data-year></span> <span data-brand-short></span></p>

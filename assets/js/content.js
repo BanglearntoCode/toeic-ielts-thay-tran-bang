@@ -10,7 +10,7 @@ window.SITE = {
   brand: {
     name: "IELTS/TOEIC Cùng thầy Trần Bằng 8.0/990",
     shortName: "Thầy Trần Bằng",
-    team: "Team IELTS 8.0",
+    team: "Team IELTS 8.0 cùng thầy Trần Bằng",
   },
 
   contact: {
@@ -30,14 +30,15 @@ window.SITE = {
 
   // Phần đầu trang: thầy Trần Bằng là nhân vật chính.
   hero: {
-    eyebrow: "Tuyển sinh các lớp tiếng Anh tại Hải Phòng",
+    // Dòng xác định đối tượng học viên, hiện ngay trên tên thầy
+    audience: "Tiếng Anh dành cho sinh viên và học sinh tại Hải Phòng",
     teacherName: "Thầy Trần Bằng",
     // Ảnh chính ở đầu trang. Thay đường dẫn này khi có ảnh mới.
     photo: "assets/img/hero-tran-bang-2.webp",
     photoWidth: 800,
     photoHeight: 1000,
     lead:
-      "Thầy Trần Bằng cùng Team IELTS 8.0 nhận học viên các chương trình TOEIC, IELTS, lớp nền tảng, lớp giao tiếp và tiếng Anh chương trình sách giáo khoa.",
+      "Team IELTS 8.0 cùng thầy Trần Bằng nhận học viên các chương trình TOEIC, IELTS, lớp nền tảng, lớp giao tiếp và tiếng Anh chương trình sách giáo khoa.",
     achievements: [
       { value: "8.0", label: "IELTS Overall" },
       { value: "990", label: "TOEIC" },
@@ -67,7 +68,7 @@ window.SITE = {
     originalPrice: "2.500.000đ",
     facts: [
       { label: "Lộ trình", value: "35 buổi, mỗi buổi 2 tiếng" },
-      { label: "Sĩ số dự kiến", value: "20–30 học viên" },
+      { label: "Sĩ số lớp", value: "20–30 học viên" },
       { label: "Địa điểm học trực tiếp", value: "Số 5/274A Lạch Tray, Ngô Quyền, Hải Phòng" },
     ],
     schedules: [
