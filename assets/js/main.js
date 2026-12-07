@@ -123,7 +123,8 @@
   fill("[data-teachers]", S.teachers, function (tc) {
     var btn = el("button", { class: "teacher-more", type: "button", text: "Xem hồ sơ →" });
     btn.addEventListener("click", function () { openProfile(tc); });
-    var scores = [el("span", { class: "teacher-score", text: "IELTS " + tc.ielts })];
+    var scores = [];
+    if (tc.ielts) scores.push(el("span", { class: "teacher-score", text: "IELTS " + tc.ielts }));
     if (tc.extra) scores.push(el("span", { class: "teacher-score", text: tc.extra }));
     return el("article", { class: "teacher" }, [
       el("div", { class: "teacher-photo" }, [
@@ -132,6 +133,7 @@
       ]),
       el("div", { class: "teacher-body" }, [
         el("h3", { text: tc.name }),
+        tc.role ? el("p", { class: "teacher-role", text: tc.role }) : null,
         el("ul", {}, tc.bio.map(function (b) { return el("li", { text: b }); })),
         tc.profile ? btn : null,
       ]),

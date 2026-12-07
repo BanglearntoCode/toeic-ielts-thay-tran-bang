@@ -182,6 +182,18 @@ window.SITE = {
       profile: "assets/img/profile-quoc-an.webp",
       bio: ["Chuyên ngành Ngôn ngữ Anh, Đại học Hàng hải Việt Nam"],
     },
+    {
+      name: "Cô Thu Phương",
+      role: "Trợ giảng",
+      extra: "A+ Tiếng Anh",
+      portrait: "assets/img/portrait-thu-phuong.webp",
+      profile: "assets/img/profile-thu-phuong.webp",
+      bio: [
+        "Chuyên ngành Quản trị Kinh doanh – Trường Đại học Hàng hải Việt Nam",
+        "Đạt học bổng ở tất cả các kỳ học",
+        "Đạt A+ ở tất cả các học phần Tiếng Anh trong chương trình học",
+      ],
+    },
   ],
 
   steps: [

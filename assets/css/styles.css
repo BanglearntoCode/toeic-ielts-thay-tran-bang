@@ -442,3 +442,12 @@ p { margin: 0 0 1em; }
 
 .testimonial figcaption .avatar { display: grid; font-size: 1.05rem; color: var(--red); line-height: 1; }
 @media (min-width: 961px) { .testimonial-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.teacher-role {
+  align-self: flex-start; margin: -2px 0 10px; font-size: .82rem; font-weight: 700; color: var(--red);
+  background: var(--red-soft); border-radius: 999px; padding: 2px 10px;
+}
+@media (min-width: 961px) {
+  .teacher-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .teacher-photo { aspect-ratio: 1 / 1; }
+}
