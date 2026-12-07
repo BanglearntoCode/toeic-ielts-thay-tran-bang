@@ -81,7 +81,7 @@ window.SITE = {
   // Khóa IELTS (hiển thị nổi bật)
   ielts: {
     tag: "IELTS",
-    title: "IELTS 0 – 7.0+",
+    title: "Khóa IELTS 0 – 7.0+",
     text: "Các lớp chia theo trình độ rõ ràng:",
     levels: ["0 – 4.0", "4.0 – 5.0", "5.0 – 6.0", "6.0 – 7.0+"],
     price: "150.000–200.000đ/buổi",

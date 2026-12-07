@@ -166,14 +166,14 @@ p { margin: 0 0 1em; }
 .section-head.on-red .eyebrow { color: #ffe08a; }
 .section-head.on-red p:not(.eyebrow) { color: rgba(255,255,255,.92); }
 
-/* TOEIC featured */
-.toeic {
+/* Featured courses (TOEIC, IELTS) */
+.feature {
   display: grid; grid-template-columns: 1.5fr 1fr; gap: 0; background: #fff; border: 1px solid var(--line);
-  border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 24px;
+  border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 28px;
 }
-.toeic-main { padding: 36px; }
-.toeic-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.toeic-title { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.015em; }
+.feature-main { padding: 36px; }
+.feature-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.feature-title { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.015em; }
 .facts { margin: 0 0 22px; display: grid; gap: 0; }
 .fact { display: grid; grid-template-columns: 190px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .fact dt { color: var(--muted); font-size: .95rem; }
@@ -209,23 +209,16 @@ p { margin: 0 0 1em; }
 .price-box .btn-primary:hover { background: #fff3f5; }
 .price-note { font-size: .88rem; opacity: .9; margin: 12px 0 0; text-align: center; }
 
-/* IELTS */
-.ielts {
-  display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: #fff;
-  border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); padding: 32px 36px; margin-bottom: 48px;
+/* IELTS levels */
+.level-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.level-grid li {
+  border: 2px solid var(--red-soft); background: #fffafa; border-radius: 14px; padding: 18px 10px;
+  text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--ink);
 }
-.ielts-title { font-size: 1.6rem; font-weight: 800; margin-top: 12px; }
-.ielts .muted { margin-bottom: 10px; }
-.levels { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.levels li {
-  background: var(--red-soft); color: var(--red); font-weight: 700; border-radius: 10px; padding: 8px 14px; font-size: .95rem;
-}
-.ielts-side { border-left: 1px solid var(--line); padding-left: 28px; }
-.ielts-side .price-label { color: var(--muted); opacity: 1; }
-.ielts-price { font-size: 1.6rem; font-weight: 800; color: var(--ink); margin-bottom: 16px; line-height: 1.2; }
+.price-now-sm { font-size: clamp(1.6rem, 2.6vw, 1.9rem); margin-bottom: 22px; }
 
 /* Other courses */
-.other-head { text-align: center; font-size: 1.3rem; margin-bottom: 20px; }
+.other-head { text-align: center; font-size: 1.3rem; margin: 48px 0 20px; }
 .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .course-card {
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
@@ -351,7 +344,7 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 1024px) {
   .highlight-grid { grid-template-columns: repeat(2, 1fr); }
-  .toeic { grid-template-columns: 1fr; }
+  .feature { grid-template-columns: 1fr; }
   .achievements { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -379,8 +372,6 @@ p { margin: 0 0 1em; }
   .hero-copy .cta-row { justify-content: center; }
   .achievements { grid-template-columns: repeat(4, 1fr); }
 
-  .ielts { grid-template-columns: 1fr; }
-  .ielts-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
   .contact { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
   .course-grid { grid-template-columns: 1fr 1fr; }
@@ -409,19 +400,17 @@ p { margin: 0 0 1em; }
   .lt-a { grid-area: a; }
   .lt-b { grid-area: b; font-weight: 600; }
   .logo-score { grid-area: s; }
-  .ielts-price { font-size: 1.35rem; }
   .logo { gap: 10px; }
   .achievements { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .achievements strong { font-size: 1.55rem; }
   .hero-tag { left: -8px; bottom: 18px; padding: 10px 14px; }
   .cta-row .btn-lg { width: 100%; }
-  .toeic { border-radius: 20px; }
-  .toeic-main { padding: 24px 20px; }
+  .feature { border-radius: 20px; }
+  .level-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-main { padding: 24px 20px; }
   .price-box { padding: 28px 20px; }
   .fact { grid-template-columns: 1fr; gap: 2px; }
   .schedules { grid-template-columns: 1fr; }
-  .ielts { padding: 24px 20px; border-radius: 20px; }
-  .ielts .btn { width: 100%; }
   .course-grid { grid-template-columns: 1fr; }
   .highlight-grid { grid-template-columns: 1fr; }
   .teacher-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }

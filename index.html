@@ -44,8 +44,8 @@
         </span>
       </a>
       <nav class="nav" id="nav" aria-label="Điều hướng chính">
-        <a href="#khoa-hoc">Khóa học</a>
-        <a href="#toeic">TOEIC</a>
+                <a href="#toeic">TOEIC</a>
+        <a href="#ielts">IELTS</a>
         <a href="#giao-vien">Giáo viên</a>
         <a href="#lien-he">Liên hệ</a>
         <a class="btn btn-primary nav-cta" data-consult href="#" target="_blank" rel="noopener">Đăng ký tư vấn</a>
@@ -72,7 +72,7 @@
             <a class="btn btn-primary btn-lg" data-consult href="#" target="_blank" rel="noopener">
               <svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg>Đăng ký tư vấn qua Fanpage
             </a>
-            <a class="btn btn-outline btn-lg" href="#toeic">Xem khóa TOEIC</a>
+            <a class="btn btn-outline btn-lg" href="#khoa-hoc">Xem khóa TOEIC &amp; IELTS</a>
           </div>
         </div>
         <figure class="hero-media">
@@ -93,14 +93,14 @@
           <h2>Các khóa học đang tuyển sinh</h2>
         </div>
 
-        <!-- TOEIC nổi bật -->
-        <article class="toeic" id="toeic">
-          <div class="toeic-main">
-            <div class="toeic-badges">
+        <!-- TOEIC (hiển thị trước) -->
+        <article class="feature" id="toeic">
+          <div class="feature-main">
+            <div class="feature-badges">
               <span class="pill pill-red" data-toeic-tag></span>
               <span class="pill pill-gold"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-toeic-commit></span></span>
             </div>
-            <h3 class="toeic-title" data-toeic-title></h3>
+            <h3 class="feature-title" data-toeic-title></h3>
             <dl class="facts" data-toeic-facts></dl>
             <p class="sub-label">Chọn 1 trong 2 lịch học</p>
             <div class="schedules" data-toeic-schedules></div>
@@ -122,19 +122,22 @@
           </aside>
         </article>
 
-        <!-- IELTS -->
-        <article class="ielts">
-          <div>
-            <span class="pill pill-red" data-ielts-tag></span>
-            <h3 class="ielts-title" data-ielts-title></h3>
-            <p class="muted" data-ielts-text></p>
-            <ul class="levels" data-ielts-levels aria-label="Các lớp IELTS theo trình độ"></ul>
+        <!-- IELTS (cùng cấp độ nổi bật với TOEIC) -->
+        <article class="feature" id="ielts">
+          <div class="feature-main">
+            <div class="feature-badges">
+              <span class="pill pill-red" data-ielts-tag></span>
+            </div>
+            <h3 class="feature-title" data-ielts-title></h3>
+            <p class="sub-label" data-ielts-text></p>
+            <ul class="level-grid" data-ielts-levels aria-label="Các lớp IELTS theo trình độ"></ul>
           </div>
-          <div class="ielts-side">
+          <aside class="price-box" aria-label="Học phí khóa IELTS">
             <p class="price-label">Học phí</p>
-            <p class="ielts-price" data-ielts-price></p>
-            <a class="btn btn-outline" data-consult href="#" target="_blank" rel="noopener">Tư vấn lớp IELTS</a>
-          </div>
+            <p class="price-now price-now-sm" data-ielts-price></p>
+            <a class="btn btn-primary btn-lg btn-block" data-consult href="#" target="_blank" rel="noopener">Đăng ký tư vấn IELTS</a>
+            <p class="price-note">Nhắn fanpage để được tư vấn và xếp lớp theo trình độ.</p>
+          </aside>
         </article>
 
         <h3 class="other-head">Các lớp khác</h3>
