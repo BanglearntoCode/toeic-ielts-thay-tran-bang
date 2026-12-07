@@ -62,7 +62,7 @@ window.SITE = {
   // Khóa TOEIC (hiển thị nổi bật)
   toeic: {
     tag: "Phù hợp cho sinh viên",
-    title: "Khóa TOEIC 450 – 800+",
+    title: "Khóa TOEIC 0 – 900+",
     commitment: "Cam kết đầu ra",
     originalPrice: "2.500.000đ",
     facts: [

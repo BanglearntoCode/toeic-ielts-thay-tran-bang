@@ -147,7 +147,8 @@
     var anyDraft = shown.some(function (x) { return !x.verified; });
     $("[data-sample-banner]").hidden = !anyDraft;
     fill("[data-testimonials]", shown, function (x) {
-      var initial = x.verified && x.name ? x.name.trim().charAt(0).toUpperCase() : "?";
+      var words = (x.name || "").trim().split(/\s+/);
+      var initial = x.verified && words[0] ? words[words.length - 1].charAt(0).toUpperCase() : "?";
       var avatar = x.photo
         ? el("img", { class: "avatar", src: x.photo, alt: x.name, width: "56", height: "56", loading: "lazy" })
         : el("span", { class: "avatar", "aria-hidden": "true", text: initial });
@@ -155,7 +156,7 @@
         x.verified ? null : el("span", { class: "sample-stamp", text: "Nội dung mẫu · chưa xác minh" }),
         el("div", { class: "testimonial-result" }, [
           el("strong", { text: x.result }),
-          el("span", { text: x.goal }),
+          x.goal ? el("span", { text: x.goal }) : null,
         ]),
         el("blockquote", {}, [icon("quote"), el("p", { text: x.quote })]),
         el("figcaption", {}, [avatar, el("div", {}, [el("strong", { text: x.name }), el("span", { text: x.school })])]),

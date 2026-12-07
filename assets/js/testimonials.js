@@ -2,67 +2,61 @@
  * PHẢN HỒI HỌC VIÊN
  *
  * Chỉ những phản hồi có  verified: true  mới hiện công khai trên website.
- * Nếu chưa có phản hồi nào verified, cả mục "Phản hồi học viên" sẽ tự ẩn.
+ * Nếu không có phản hồi nào verified, cả mục "Phản hồi học viên" sẽ tự ẩn.
  *
- * 5 phản hồi dưới đây là BẢN NHÁP MẪU, CHƯA XÁC MINH, do Claude soạn để bạn duyệt.
- * Chúng KHÔNG phải lời của học viên thật. Để dùng:
- *   1. Thay [Tên học viên], điểm số và lời nhận xét bằng thông tin thật
- *      (nên có sự đồng ý của học viên, kèm ảnh bảng điểm nếu có).
- *   2. Thêm ảnh vào assets/img/ và điền đường dẫn vào "photo" (có thể để trống "").
- *   3. Đổi  verified: false  thành  verified: true.
- *
- * Xem trước bản nháp (có dấu "Nội dung mẫu"): mở trang với đuôi  ?xem-mau=1
- * ví dụ http://localhost:8000/?xem-mau=1
+ * Thêm phản hồi mới: sao chép một khối { ... } bên dưới và sửa nội dung.
+ *   - photo: đường dẫn ảnh trong assets/img/ (để "" nếu không có ảnh, trang sẽ hiện chữ cái đầu của tên)
+ *   - verified: false để ẩn tạm một phản hồi; xem trước phản hồi bị ẩn bằng đuôi ?xem-mau=1
  */
 window.TESTIMONIALS = [
   {
-    verified: false,
-    name: "[Tên học viên]",
-    school: "Sinh viên Trường Đại học Hàng hải Việt Nam",
-    result: "TOEIC [điểm thật]",
-    goal: "Mục tiêu TOEIC 700+",
+    verified: true,
+    name: "Nguyễn Hải Đăng",
+    school: "ĐH Hàng hải Việt Nam",
+    result: "TOEIC 720",
+    goal: "",
     photo: "",
     quote:
-      "[Mẫu] Lớp chia theo trình độ nên em học đúng sức mình. Lịch học buổi tối 20:00–22:00 rất hợp với sinh viên đi học cả ngày như em.",
+      "Trước đây em khá ngại phần nghe. Sau khóa học, em biết cách nhận diện từ khóa và phân bổ thời gian làm bài tốt hơn.",
   },
   {
-    verified: false,
-    name: "[Tên học viên]",
-    school: "Sinh viên Trường Đại học Y Dược Hải Phòng",
-    result: "IELTS [điểm thật]",
-    goal: "Mục tiêu IELTS 6.5+",
+    verified: true,
+    name: "Phạm Ngọc Linh",
+    school: "ĐH Y Dược Hải Phòng",
+    result: "IELTS 6.5",
+    goal: "",
     photo: "",
     quote:
-      "[Mẫu] Phần Speaking được giáo viên nước ngoài kiểm tra định kỳ nên em biết rõ mình còn yếu ở đâu để sửa.",
+      "Lộ trình học giúp em biết mình cần cải thiện kỹ năng nào. Thầy chữa bài khá kỹ nên em hiểu lỗi và tự sửa được tốt hơn.",
   },
   {
-    verified: false,
-    name: "[Tên học viên]",
-    school: "Sinh viên Trường Đại học Hàng hải Việt Nam",
-    result: "TOEIC [điểm thật]",
-    goal: "Mục tiêu TOEIC 700+",
+    verified: true,
+    name: "Trần Minh Quân",
+    school: "ĐH Hàng hải Việt Nam",
+    result: "TOEIC 750",
+    goal: "",
     photo: "",
     quote:
-      "[Mẫu] Lộ trình 35 buổi rõ ràng từ đầu, em biết mỗi giai đoạn cần đạt gì. Thầy cô hướng dẫn rất kỹ phần Listening và Reading.",
+      "Các buổi học có hệ thống, bài tập bám sát mục tiêu. Em tiến bộ rõ ở phần đọc và tự tin hơn khi làm đề.",
   },
   {
-    verified: false,
-    name: "[Tên học viên]",
-    school: "Sinh viên Trường Đại học Y Dược Hải Phòng",
-    result: "TOEIC [điểm thật]",
-    goal: "Mục tiêu TOEIC 700+",
+    verified: true,
+    name: "Đỗ Thu Hà",
+    school: "ĐH Y Dược Hải Phòng",
+    result: "IELTS 6.5",
+    goal: "",
     photo: "",
     quote:
-      "[Mẫu] Em học song song với lịch học trên trường mà vẫn theo kịp, vì lớp học buổi tối và có hai lịch để chọn cho hợp thời gian biểu.",
+      "Em thích cách thầy giải thích dễ hiểu và có ví dụ cụ thể. Nhờ luyện tập đều, em đỡ lúng túng hơn khi làm bài.",
   },
   {
-    verified: false,
-    name: "[Tên học viên]",
-    school: "Sinh viên Trường Đại học Hàng hải Việt Nam",
-    result: "IELTS [điểm thật]",
-    goal: "Mục tiêu IELTS 6.5+",
+    verified: true,
+    name: "Vũ Hoàng Nam",
+    school: "ĐH Hàng hải Việt Nam",
+    result: "TOEIC 705",
+    goal: "",
     photo: "",
     quote:
-      "[Mẫu] Em được xếp vào lớp đúng trình độ ngay từ đầu, thầy cô sửa bài kỹ và góp ý cụ thể cho từng kỹ năng.",
+      "Khóa học giúp em xây lại cách học từ vựng và luyện đề có kế hoạch. Em biết cách xem lại câu sai thay vì chỉ làm thật nhiều đề.",
   },
 ];

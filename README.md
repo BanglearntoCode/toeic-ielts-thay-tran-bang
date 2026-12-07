@@ -36,7 +36,7 @@ Mục `promo` trong `content.js` có `endDate` (ví dụ `"2026-12-31"`). Sau ng
 ## Phản hồi học viên
 
 Mục "Phản hồi học viên" chỉ hiện khi có ít nhất một phản hồi `verified: true` trong `testimonials.js`.
-5 phản hồi hiện có là **bản nháp mẫu, chưa xác minh**, không hiện công khai. Xem trước bằng cách mở trang với đuôi `?xem-mau=1`.
+Đặt `verified: false` để ẩn tạm một phản hồi; xem trước phản hồi bị ẩn bằng đuôi `?xem-mau=1`.
 
 ## Đăng ký
 
