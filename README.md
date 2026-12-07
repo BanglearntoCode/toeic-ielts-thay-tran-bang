@@ -2,7 +2,7 @@
 
 Landing page giới thiệu các lớp tiếng Anh của Team IELTS 8.0 tại 274 Lạch Tray, Ngô Quyền, Hải Phòng.
 
-Website tĩnh, chỉ gồm HTML, CSS và JavaScript thuần: không cần cài đặt, không có thư viện ngoài, không dùng API key.
+Website tĩnh, chỉ gồm HTML, CSS và JavaScript thuần: không cần cài đặt, không dùng thư viện JavaScript hay API key. Font chữ Be Vietnam Pro tải miễn phí từ Google Fonts.
 
 ## Chạy trên máy
 
@@ -20,16 +20,27 @@ python3 -m http.server 8000
 
 | Muốn sửa | Tệp |
 | --- | --- |
-| Tên, khóa học, giáo viên, Zalo, fanpage, địa chỉ, học phí | `assets/js/content.js` |
+| Tên, khóa học, giáo viên, fanpage, Zalo, địa chỉ, học phí, ảnh đầu trang | `assets/js/content.js` |
+| Ưu đãi (giá, ngày hết hạn) | `assets/js/content.js`, mục `promo` |
+| Phản hồi học viên | `assets/js/testimonials.js` |
 | Tiêu đề trang và mô tả SEO (Google, Facebook) | phần `<head>` trong `index.html` |
 | Màu sắc, bố cục | `assets/css/styles.css` |
 | Ảnh | thư mục `assets/img/` |
 
 Muốn hiện nút **Gọi điện**: trong `content.js` đặt `phoneLink: "tel:0966402807"` (để trống thì nút ẩn).
 
+## Ưu đãi
+
+Mục `promo` trong `content.js` có `endDate` (ví dụ `"2026-12-31"`). Sau ngày đó, trang tự ẩn giá ưu đãi và dải thông báo trên cùng, chỉ còn học phí gốc. Muốn tắt ngay: `enabled: false`.
+
+## Phản hồi học viên
+
+Mục "Phản hồi học viên" chỉ hiện khi có ít nhất một phản hồi `verified: true` trong `testimonials.js`.
+5 phản hồi hiện có là **bản nháp mẫu, chưa xác minh**, không hiện công khai. Xem trước bằng cách mở trang với đuôi `?xem-mau=1`.
+
 ## Đăng ký
 
-Website chưa có biểu mẫu lưu dữ liệu. Học viên đăng ký bằng cách nhắn Zalo hoặc Messenger fanpage.
+Website chưa có biểu mẫu lưu dữ liệu. Mọi nút đăng ký/tư vấn dẫn tới fanpage Facebook (`fanpageLink` trong `content.js`).
 Nếu sau này muốn có biểu mẫu, có thể dùng Google Form (miễn phí) rồi thêm nút dẫn tới link form.
 
 ## Đưa lên mạng

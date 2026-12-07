@@ -4,6 +4,7 @@
  *
  * Lưu ý: tiêu đề trang và mô tả SEO (hiển thị trên Google/Facebook)
  * nằm ở phần <head> của index.html, nếu đổi tên thương hiệu hãy sửa cả ở đó.
+ * Phản hồi học viên nằm riêng trong assets/js/testimonials.js.
  */
 window.SITE = {
   brand: {
@@ -13,10 +14,11 @@ window.SITE = {
   },
 
   contact: {
+    // Tất cả nút "Tư vấn / Đăng ký" trên trang đều dẫn tới fanpage này.
+    fanpageLink: "https://www.facebook.com/profile.php?id=61596529148581",
+    // Zalo chỉ hiện dưới dạng thông tin liên hệ ở mục "Liên hệ".
     zaloNumber: "0966 402 807",
     zaloLink: "https://zalo.me/0966402807",
-    messengerLink: "https://m.me/61596529148581",
-    fanpageLink: "https://www.facebook.com/profile.php?id=61596529148581",
     // Để trống "" nếu không muốn hiện nút gọi điện.
     phoneLink: "",
     address: "274 Lạch Tray, Ngô Quyền, Hải Phòng",
@@ -26,16 +28,83 @@ window.SITE = {
       "https://maps.google.com/maps?q=274+L%E1%BA%A1ch+Tray%2C+Ng%C3%B4+Quy%E1%BB%81n%2C+H%E1%BA%A3i+Ph%C3%B2ng&z=16&output=embed",
   },
 
+  // Phần đầu trang: thầy Trần Bằng là nhân vật chính.
   hero: {
     eyebrow: "Tuyển sinh các lớp tiếng Anh tại Hải Phòng",
+    teacherName: "Thầy Trần Bằng",
+    // Ảnh chính ở đầu trang. Thay đường dẫn này khi có ảnh mới.
+    photo: "assets/img/hero-tran-bang-2.webp",
+    photoWidth: 800,
+    photoHeight: 1000,
     lead:
-      "Team IELTS 8.0 của thầy Trần Bằng nhận học viên các chương trình TOEIC, IELTS, lớp nền tảng, lớp giao tiếp và tiếng Anh chương trình sách giáo khoa.",
-    stats: [
-      { value: "8.0", label: "IELTS của giáo viên" },
-      { value: "7.5+", label: "IELTS của trợ giảng" },
-      { value: "150–200k", label: "học phí mỗi buổi" },
+      "Thầy Trần Bằng cùng Team IELTS 8.0 nhận học viên các chương trình TOEIC, IELTS, lớp nền tảng, lớp giao tiếp và tiếng Anh chương trình sách giáo khoa.",
+    achievements: [
+      { value: "8.0", label: "IELTS Overall" },
+      { value: "990", label: "TOEIC" },
+      { value: "9.0", label: "IELTS Listening" },
+      { value: "9.0", label: "IELTS Reading" },
     ],
   },
+
+  /*
+   * ƯU ĐÃI — trang tự ẩn giá ưu đãi sau ngày endDate (theo giờ trên máy người xem).
+   * Hết hạn: chỉ còn hiện học phí gốc. Muốn tắt ngay: đặt enabled: false.
+   * Muốn chạy ưu đãi mới: sửa label, price, endDate.
+   */
+  promo: {
+    enabled: true,
+    label: "Ưu đãi đăng ký trong tháng 12",
+    endDate: "2026-12-31", // ngày cuối cùng còn ưu đãi (YYYY-MM-DD)
+    price: "1.500.000đ",
+    saving: "Giảm 1.000.000đ",
+  },
+
+  // Khóa TOEIC (hiển thị nổi bật)
+  toeic: {
+    tag: "Phù hợp cho sinh viên",
+    title: "Khóa TOEIC 450 – 800+",
+    commitment: "Cam kết đầu ra",
+    originalPrice: "2.500.000đ",
+    facts: [
+      { label: "Lộ trình", value: "35 buổi, mỗi buổi 2 tiếng" },
+      { label: "Sĩ số dự kiến", value: "20–30 học viên" },
+      { label: "Địa điểm học trực tiếp", value: "Số 5/274 Lạch Tray, Ngô Quyền, Hải Phòng" },
+    ],
+    schedules: [
+      { name: "Lịch 1", days: "Thứ 2 – 4 – 6", time: "20:00–22:00" },
+      { name: "Lịch 2", days: "Thứ 3 – 5 – 7", time: "20:00–22:00" },
+    ],
+    teamNote:
+      "Đội ngũ giáo viên nhiều năm kinh nghiệm, có giáo viên đạt IELTS 8.0, TOEIC 990 và IELTS Listening/Reading 9.0.",
+  },
+
+  // Khóa IELTS (hiển thị nổi bật)
+  ielts: {
+    tag: "IELTS",
+    title: "IELTS 0 – 7.0+",
+    text: "Các lớp chia theo trình độ rõ ràng:",
+    levels: ["0 – 4.0", "4.0 – 5.0", "5.0 – 6.0", "6.0 – 7.0+"],
+    price: "150.000–200.000đ/buổi",
+  },
+
+  // Các lớp khác
+  courses: [
+    {
+      tag: "Nền tảng",
+      title: "Lớp nền tảng",
+      text: "Xây dựng vững phát âm, ngữ pháp, từ vựng và rèn luyện đều 4 kỹ năng Nghe – Nói – Đọc – Viết, phù hợp cho người mới bắt đầu.",
+    },
+    {
+      tag: "Giao tiếp",
+      title: "Lớp giao tiếp",
+      text: "Luyện phản xạ và tự tin sử dụng tiếng Anh trong các tình huống thực tế hằng ngày và công việc.",
+    },
+    {
+      tag: "Học sinh",
+      title: "Tiếng Anh chương trình sách giáo khoa",
+      text: "Ôn tập kiến thức bám sát chương trình trên lớp, hỗ trợ học sinh đạt kết quả tốt trong các bài kiểm tra và kỳ thi.",
+    },
+  ],
 
   highlights: [
     {
@@ -60,49 +129,16 @@ window.SITE = {
     },
   ],
 
-  courses: [
-    {
-      tag: "TOEIC",
-      title: "TOEIC 0 – 900+",
-      text: "Lộ trình chia theo mục tiêu điểm số, giúp học viên học đúng trình độ và tiến bộ rõ rệt qua từng giai đoạn.",
-      levels: [],
-      featured: true,
-    },
-    {
-      tag: "IELTS",
-      title: "IELTS 0 – 7.0+",
-      text: "Các lớp chia theo trình độ rõ ràng:",
-      levels: ["0 – 4.0", "4.0 – 5.0", "5.0 – 6.0", "6.0 – 7.0+"],
-      featured: true,
-    },
-    {
-      tag: "Nền tảng",
-      title: "Lớp nền tảng",
-      text: "Xây dựng vững phát âm, ngữ pháp, từ vựng và rèn luyện đều 4 kỹ năng Nghe – Nói – Đọc – Viết, phù hợp cho người mới bắt đầu.",
-      levels: [],
-    },
-    {
-      tag: "Giao tiếp",
-      title: "Lớp giao tiếp",
-      text: "Luyện phản xạ và tự tin sử dụng tiếng Anh trong các tình huống thực tế hằng ngày và công việc.",
-      levels: [],
-    },
-    {
-      tag: "Học sinh",
-      title: "Tiếng Anh chương trình sách giáo khoa",
-      text: "Ôn tập kiến thức bám sát chương trình trên lớp, hỗ trợ học sinh đạt kết quả tốt trong các bài kiểm tra và kỳ thi.",
-      levels: [],
-    },
-  ],
-
   // Ảnh nằm trong assets/img. "portrait" là ảnh chân dung, "profile" là ảnh hồ sơ đầy đủ.
   teachers: [
     {
       name: "Thầy Trần Bằng",
       ielts: "8.0",
+      extra: "TOEIC 990",
       portrait: "assets/img/portrait-tran-bang.webp",
       profile: "assets/img/profile-tran-bang.webp",
       bio: [
+        "IELTS Listening 9.0, Reading 9.0",
         "Chuyên ngành Tiếng Anh thương mại, Đại học Hàng hải Việt Nam",
         "Trường Đại học Sư phạm Hà Nội 2",
       ],
@@ -148,7 +184,7 @@ window.SITE = {
   ],
 
   steps: [
-    { title: "Nhắn tin", text: "Nhắn Zalo hoặc Messenger fanpage cho trung tâm." },
+    { title: "Nhắn tin", text: "Nhắn tin cho fanpage Facebook của trung tâm." },
     { title: "Trao đổi", text: "Cho biết trình độ hiện tại và mục tiêu học tập." },
     { title: "Chọn lớp", text: "Được tư vấn lớp phù hợp với trình độ và mục tiêu." },
   ],

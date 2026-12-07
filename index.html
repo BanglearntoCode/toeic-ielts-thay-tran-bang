@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IELTS/TOEIC Cùng thầy Trần Bằng 8.0/990 | Tiếng Anh tại Hải Phòng</title>
-  <meta name="description" content="Team IELTS 8.0 của thầy Trần Bằng tuyển sinh lớp TOEIC 0–900+, IELTS 0–7.0+, lớp nền tảng, giao tiếp và tiếng Anh sách giáo khoa tại 274 Lạch Tray, Ngô Quyền, Hải Phòng. Học phí từ 150.000–200.000đ/buổi.">
+  <meta name="description" content="Học IELTS, TOEIC cùng thầy Trần Bằng (IELTS 8.0, TOEIC 990, Listening/Reading 9.0) tại Lạch Tray, Ngô Quyền, Hải Phòng. Khóa TOEIC 450–800+ cam kết đầu ra, IELTS 0–7.0+ từ 150.000đ/buổi.">
   <meta name="theme-color" content="#c8102e">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:title" content="IELTS/TOEIC Cùng thầy Trần Bằng 8.0/990">
-  <meta property="og:description" content="Tuyển sinh lớp TOEIC, IELTS, nền tảng, giao tiếp và tiếng Anh sách giáo khoa tại Hải Phòng. Nhắn Zalo 0966 402 807 để được tư vấn.">
+  <meta property="og:description" content="Khóa TOEIC 450–800+ cam kết đầu ra, IELTS 0–7.0+, lớp nền tảng, giao tiếp và sách giáo khoa tại Hải Phòng. Nhắn fanpage để được tư vấn.">
   <meta property="og:image" content="https://banglearntocode.github.io/toeic-ielts-thay-tran-bang/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -20,24 +20,35 @@
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" as="image" href="assets/img/hero-tran-bang.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
 
+  <!-- Dải ưu đãi: tự ẩn khi hết hạn (cấu hình trong content.js → promo) -->
+  <a class="promo-strip" href="#toeic" data-promo-only hidden>
+    <span data-promo-label></span>: Khóa TOEIC còn <strong data-promo-price></strong>
+    <span class="promo-strip-cta">Xem chi tiết →</span>
+  </a>
+
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="logo" href="#top" aria-label="Về đầu trang">
         <span class="logo-mark" aria-hidden="true">TB</span>
-        <span class="logo-text" data-brand-name></span>
+        <span class="logo-text">
+          <span class="lt-a">IELTS/TOEIC</span> <span class="lt-b">Cùng thầy Trần Bằng</span>
+          <span class="logo-score">8.0/990</span>
+        </span>
       </a>
       <nav class="nav" id="nav" aria-label="Điều hướng chính">
         <a href="#khoa-hoc">Khóa học</a>
-        <a href="#vi-sao">Vì sao chọn</a>
+        <a href="#toeic">TOEIC</a>
         <a href="#giao-vien">Giáo viên</a>
         <a href="#lien-he">Liên hệ</a>
-        <a class="btn btn-primary btn-sm nav-cta" data-zalo href="#">Tư vấn qua Zalo</a>
+        <a class="btn btn-primary nav-cta" data-consult href="#" target="_blank" rel="noopener">Đăng ký tư vấn</a>
       </nav>
       <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Mở menu">
         <span></span><span></span><span></span>
@@ -46,33 +57,31 @@
   </header>
 
   <main id="main">
-    <!-- Trang đầu -->
+    <!-- Trang đầu: thầy Trần Bằng -->
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow" data-hero-eyebrow></p>
           <h1 class="hero-title">
-            <span class="hero-title-top">IELTS/TOEIC</span>
-            <span>Cùng thầy Trần Bằng</span>
-            <span class="accent">8.0/990</span>
+            <span class="hero-name" data-hero-name></span>
+            <span class="hero-sub">Luyện thi IELTS &amp; TOEIC tại Hải Phòng</span>
           </h1>
+          <ul class="achievements" data-achievements aria-label="Thành tích của thầy Trần Bằng"></ul>
           <p class="hero-lead" data-hero-lead></p>
           <div class="cta-row">
-            <a class="btn btn-primary btn-lg" data-zalo href="#">
-              <svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Nhắn Zalo tư vấn
+            <a class="btn btn-primary btn-lg" data-consult href="#" target="_blank" rel="noopener">
+              <svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg>Đăng ký tư vấn qua Fanpage
             </a>
-            <a class="btn btn-outline btn-lg" data-messenger href="#" target="_blank" rel="noopener">
-              <svg class="i" aria-hidden="true"><use href="#i-messenger"/></svg>Nhắn Messenger
-            </a>
+            <a class="btn btn-outline btn-lg" href="#toeic">Xem khóa TOEIC</a>
           </div>
-          <ul class="hero-stats" data-hero-stats></ul>
         </div>
-        <div class="hero-media">
-          <picture>
-            <img src="assets/img/hero-tran-bang.webp" width="650" height="900" alt="Thầy Trần Bằng, IELTS 8.0" fetchpriority="high">
-          </picture>
-          <div class="hero-badge" aria-hidden="true"><strong>8.0</strong><span>IELTS</span></div>
-        </div>
+        <figure class="hero-media">
+          <img data-hero-photo alt="Thầy Trần Bằng" fetchpriority="high">
+          <figcaption class="hero-tag">
+            <strong data-hero-name></strong>
+            <span>IELTS 8.0 · TOEIC 990</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -82,8 +91,53 @@
         <div class="section-head">
           <p class="eyebrow">Chương trình học</p>
           <h2>Các khóa học đang tuyển sinh</h2>
-          <p>Lớp chia theo trình độ và mục tiêu, phù hợp từ người mới bắt đầu đến học viên luyện thi.</p>
         </div>
+
+        <!-- TOEIC nổi bật -->
+        <article class="toeic" id="toeic">
+          <div class="toeic-main">
+            <div class="toeic-badges">
+              <span class="pill pill-red" data-toeic-tag></span>
+              <span class="pill pill-gold"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-toeic-commit></span></span>
+            </div>
+            <h3 class="toeic-title" data-toeic-title></h3>
+            <dl class="facts" data-toeic-facts></dl>
+            <p class="sub-label">Chọn 1 trong 2 lịch học</p>
+            <div class="schedules" data-toeic-schedules></div>
+            <p class="team-note" data-toeic-team></p>
+          </div>
+          <aside class="price-box" aria-label="Học phí khóa TOEIC">
+            <p class="price-label">Học phí trọn khóa</p>
+            <div data-promo-only hidden>
+              <p class="price-promo-label" data-promo-label></p>
+              <p class="price-now" data-promo-price></p>
+              <p class="price-was">Học phí gốc: <s data-toeic-original></s></p>
+              <p class="price-saving" data-promo-saving></p>
+            </div>
+            <div data-no-promo-only hidden>
+              <p class="price-now" data-toeic-original></p>
+            </div>
+            <a class="btn btn-primary btn-lg btn-block" data-consult href="#" target="_blank" rel="noopener">Đăng ký giữ chỗ</a>
+            <p class="price-note">Nhắn fanpage để được tư vấn và xếp lớp.</p>
+          </aside>
+        </article>
+
+        <!-- IELTS -->
+        <article class="ielts">
+          <div>
+            <span class="pill pill-red" data-ielts-tag></span>
+            <h3 class="ielts-title" data-ielts-title></h3>
+            <p class="muted" data-ielts-text></p>
+            <ul class="levels" data-ielts-levels aria-label="Các lớp IELTS theo trình độ"></ul>
+          </div>
+          <div class="ielts-side">
+            <p class="price-label">Học phí</p>
+            <p class="ielts-price" data-ielts-price></p>
+            <a class="btn btn-outline" data-consult href="#" target="_blank" rel="noopener">Tư vấn lớp IELTS</a>
+          </div>
+        </article>
+
+        <h3 class="other-head">Các lớp khác</h3>
         <div class="course-grid" data-courses></div>
       </div>
     </section>
@@ -111,21 +165,32 @@
       </div>
     </section>
 
+    <!-- Phản hồi học viên: chỉ hiện khi có phản hồi đã xác minh (testimonials.js) -->
+    <section class="section section-tint" id="phan-hoi" data-testimonials-section hidden>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Học viên nói gì</p>
+          <h2>Phản hồi học viên</h2>
+        </div>
+        <p class="sample-banner" data-sample-banner hidden>
+          Chế độ xem trước: các thẻ dưới đây là <strong>nội dung mẫu, chưa xác minh</strong>, chỉ hiện khi mở trang với <code>?xem-mau=1</code>. Người xem bình thường không thấy.
+        </p>
+        <div class="testimonial-grid" data-testimonials></div>
+      </div>
+    </section>
+
     <!-- Đăng ký -->
     <section class="section section-red" id="dang-ky">
       <div class="container">
         <div class="section-head on-red">
           <p class="eyebrow">Đăng ký tư vấn</p>
           <h2>Đăng ký chỉ với 3 bước</h2>
-          <p>Phụ huynh và học sinh nhắn tin qua Zalo hoặc Messenger để được tư vấn lớp phù hợp với trình độ và mục tiêu học tập.</p>
+          <p>Phụ huynh và học sinh nhắn tin cho fanpage để được tư vấn lớp phù hợp với trình độ và mục tiêu học tập.</p>
         </div>
         <ol class="steps" data-steps></ol>
         <div class="cta-row center">
-          <a class="btn btn-white btn-lg" data-zalo href="#">
-            <svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Zalo: <span data-zalo-number></span>
-          </a>
-          <a class="btn btn-ghost-white btn-lg" data-messenger href="#" target="_blank" rel="noopener">
-            <svg class="i" aria-hidden="true"><use href="#i-messenger"/></svg>Nhắn Messenger fanpage
+          <a class="btn btn-white btn-lg" data-consult href="#" target="_blank" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg>Nhắn fanpage để đăng ký
           </a>
         </div>
       </div>
@@ -143,16 +208,19 @@
               <div><strong>Địa chỉ</strong><span data-address></span></div>
             </li>
             <li>
-              <svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>
-              <div><strong>Zalo</strong><a data-zalo data-zalo-number href="#"></a></div>
+              <svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg>
+              <div><strong>Fanpage Facebook (đăng ký, tư vấn)</strong><a data-consult href="#" target="_blank" rel="noopener">Nhắn tin fanpage</a></div>
             </li>
             <li>
-              <svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg>
-              <div><strong>Fanpage Facebook</strong><a data-fanpage href="#" target="_blank" rel="noopener">Xem fanpage</a></div>
+              <svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>
+              <div><strong>Zalo</strong><a data-zalo-info href="#" target="_blank" rel="noopener"></a></div>
             </li>
           </ul>
           <div class="cta-row">
-            <a class="btn btn-primary" data-maps href="#" target="_blank" rel="noopener">
+            <a class="btn btn-primary" data-consult href="#" target="_blank" rel="noopener">
+              <svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg>Đăng ký tư vấn
+            </a>
+            <a class="btn btn-outline" data-maps href="#" target="_blank" rel="noopener">
               <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Chỉ đường
             </a>
             <a class="btn btn-outline" data-phone href="#" hidden>
@@ -177,8 +245,7 @@
 
   <!-- Thanh liên hệ cố định trên điện thoại -->
   <div class="mobile-bar" role="navigation" aria-label="Liên hệ nhanh">
-    <a data-zalo href="#"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Zalo</a>
-    <a data-messenger href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-messenger"/></svg>Messenger</a>
+    <a class="mobile-bar-main" data-consult href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg>Đăng ký tư vấn</a>
     <a data-maps href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Chỉ đường</a>
   </div>
 
@@ -191,17 +258,20 @@
   <!-- Biểu tượng -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
-    <symbol id="i-messenger" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.7c0 2.9 1.2 5.5 3.2 7.3v3.5l3-1.7c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.7S17.6 2 12 2zm1 13-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7L13 15z"/></symbol>
     <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
     <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.2 13.6 7 22l5-3 5 3-1.2-8.4"/></g></symbol>
     <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></g></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2M2 10h20M6 6l10-3 1 3"/></g></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path fill="currentColor" d="M4 18v-5.5C4 8.4 6 6 9.5 5l.8 1.8C8.4 7.6 7.5 9 7.4 11H10v7H4zm10 0v-5.5c0-4.1 2-6.5 5.5-7.5l.8 1.8c-1.9.8-2.8 2.2-2.9 4.2H20v7h-6z"/></symbol>
   </svg>
 
   <script src="assets/js/content.js"></script>
+  <script src="assets/js/testimonials.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

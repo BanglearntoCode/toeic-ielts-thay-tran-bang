@@ -1,4 +1,4 @@
-/* Hiển thị nội dung từ content.js. Thường không cần sửa tệp này. */
+/* Hiển thị nội dung từ content.js và testimonials.js. Thường không cần sửa tệp này. */
 (function () {
   "use strict";
   var S = window.SITE;
@@ -13,7 +13,7 @@
       else if (k === "class") node.className = attrs[k];
       else node.setAttribute(k, attrs[k]);
     });
-    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    (children || []).forEach(function (c) { if (c) node.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
     return node;
   }
   function icon(name) {
@@ -27,93 +27,154 @@
     return svg;
   }
   function setText(sel, value) { $$(sel).forEach(function (n) { n.textContent = value; }); }
-  function setHref(sel, value) { $$(sel).forEach(function (n) { n.setAttribute("href", value); }); }
+  function fill(sel, items, make) {
+    var host = $(sel);
+    if (!host) return;
+    items.forEach(function (it, i) { host.appendChild(make(it, i)); });
+  }
+
+  var c = S.contact;
 
   // Thông tin chung
-  var c = S.contact;
   setText("[data-brand-name]", S.brand.name);
   setText("[data-brand-short]", S.brand.shortName);
   setText("[data-brand-team]", S.brand.team);
-  setText("[data-hero-eyebrow]", S.hero.eyebrow);
-  setText("[data-hero-lead]", S.hero.lead);
   setText("[data-address]", c.address);
-  setText("[data-zalo-number]", c.zaloNumber);
   setText("[data-year]", String(new Date().getFullYear()));
-  setHref("[data-zalo]", c.zaloLink);
-  setHref("[data-messenger]", c.messengerLink);
-  setHref("[data-fanpage]", c.fanpageLink);
-  setHref("[data-maps]", c.mapsLink);
+
+  // Mọi nút tư vấn/đăng ký → fanpage
+  $$("[data-consult]").forEach(function (a) { a.href = c.fanpageLink; });
+  $$("[data-maps]").forEach(function (a) { a.href = c.mapsLink; });
+  $$("[data-zalo-info]").forEach(function (a) { a.href = c.zaloLink; a.textContent = c.zaloNumber; });
   $$("[data-map-embed]").forEach(function (f) { f.src = c.mapsEmbed; });
-  $$("[data-phone]").forEach(function (a) {
-    if (c.phoneLink) { a.href = c.phoneLink; a.hidden = false; }
-  });
-  // Zalo mở trong tab mới trên máy tính
-  $$("[data-zalo]").forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-phone]").forEach(function (a) { if (c.phoneLink) { a.href = c.phoneLink; a.hidden = false; } });
 
-  // Số liệu trang đầu
-  var stats = $("[data-hero-stats]");
-  S.hero.stats.forEach(function (s) {
-    stats.appendChild(el("li", {}, [el("strong", { text: s.value }), el("span", { text: s.label })]));
+  // Trang đầu
+  var h = S.hero;
+  setText("[data-hero-eyebrow]", h.eyebrow);
+  setText("[data-hero-name]", h.teacherName);
+  setText("[data-hero-lead]", h.lead);
+  var hp = $("[data-hero-photo]");
+  if (hp) { hp.src = h.photo; hp.width = h.photoWidth; hp.height = h.photoHeight; }
+  fill("[data-achievements]", h.achievements, function (a) {
+    return el("li", {}, [el("strong", { text: a.value }), el("span", { text: a.label })]);
   });
 
-  // Khóa học
-  var courses = $("[data-courses]");
-  S.courses.forEach(function (k) {
-    var levels = null;
-    if (k.levels && k.levels.length) {
-      levels = el("ul", { class: "levels", "aria-label": "Các lớp theo trình độ" },
-        k.levels.map(function (l) { return el("li", { text: l }); }));
-    }
-    courses.appendChild(el("article", { class: "course-card" + (k.featured ? " featured" : "") }, [
-      el("span", { class: "course-tag", text: k.tag }),
-      el("h3", { text: k.title }),
+  // Ưu đãi: còn hạn hay không (hết ngày endDate theo giờ máy người xem)
+  var p = S.promo || {};
+  var promoActive = false;
+  if (p.enabled && p.endDate) {
+    var parts = p.endDate.split("-").map(Number);
+    var end = new Date(parts[0], parts[1] - 1, parts[2], 23, 59, 59);
+    promoActive = new Date() <= end;
+  }
+  $$("[data-promo-only]").forEach(function (n) { n.hidden = !promoActive; });
+  $$("[data-no-promo-only]").forEach(function (n) { n.hidden = promoActive; });
+  setText("[data-promo-label]", p.label || "");
+  setText("[data-promo-price]", p.price || "");
+  setText("[data-promo-saving]", p.saving || "");
+
+  // TOEIC
+  var t = S.toeic;
+  setText("[data-toeic-tag]", t.tag);
+  setText("[data-toeic-commit]", t.commitment);
+  setText("[data-toeic-title]", t.title);
+  setText("[data-toeic-original]", t.originalPrice);
+  setText("[data-toeic-team]", t.teamNote);
+  fill("[data-toeic-facts]", t.facts, function (f) {
+    return el("div", { class: "fact" }, [el("dt", { text: f.label }), el("dd", { text: f.value })]);
+  });
+  fill("[data-toeic-schedules]", t.schedules, function (s) {
+    return el("div", { class: "schedule" }, [
+      el("span", { class: "schedule-name", text: s.name }),
+      el("strong", { text: s.days }),
+      el("span", { class: "schedule-time" }, [icon("clock"), s.time]),
+    ]);
+  });
+
+  // IELTS
+  var ie = S.ielts;
+  setText("[data-ielts-tag]", ie.tag);
+  setText("[data-ielts-title]", ie.title);
+  setText("[data-ielts-text]", ie.text);
+  setText("[data-ielts-price]", ie.price);
+  fill("[data-ielts-levels]", ie.levels, function (l) { return el("li", { text: l }); });
+
+  // Các lớp khác
+  fill("[data-courses]", S.courses, function (k) {
+    return el("article", { class: "course-card" }, [
+      el("span", { class: "pill pill-soft", text: k.tag }),
+      el("h4", { text: k.title }),
       el("p", { text: k.text }),
-      levels,
-      el("a", { class: "course-cta", href: c.zaloLink, target: "_blank", rel: "noopener", text: "Tư vấn khóa này →" }),
-    ]));
+      el("a", { class: "course-cta", href: c.fanpageLink, target: "_blank", rel: "noopener", text: "Tư vấn lớp này →" }),
+    ]);
   });
 
   // Điểm nổi bật
-  var hl = $("[data-highlights]");
-  S.highlights.forEach(function (h) {
-    hl.appendChild(el("div", { class: "highlight" }, [
-      el("div", { class: "icon" }, [icon(h.icon)]),
-      el("h3", { text: h.title }),
-      el("p", { text: h.text }),
-    ]));
+  fill("[data-highlights]", S.highlights, function (x) {
+    return el("div", { class: "highlight" }, [
+      el("div", { class: "icon" }, [icon(x.icon)]),
+      el("h3", { text: x.title }),
+      el("p", { text: x.text }),
+    ]);
   });
 
   // Giáo viên
-  var tg = $("[data-teachers]");
-  S.teachers.forEach(function (t) {
+  fill("[data-teachers]", S.teachers, function (tc) {
     var btn = el("button", { class: "teacher-more", type: "button", text: "Xem hồ sơ →" });
-    btn.addEventListener("click", function () { openProfile(t); });
-    tg.appendChild(el("article", { class: "teacher" }, [
+    btn.addEventListener("click", function () { openProfile(tc); });
+    var scores = [el("span", { class: "teacher-score", text: "IELTS " + tc.ielts })];
+    if (tc.extra) scores.push(el("span", { class: "teacher-score", text: tc.extra }));
+    return el("article", { class: "teacher" }, [
       el("div", { class: "teacher-photo" }, [
-        el("img", { src: t.portrait, alt: t.name, width: "480", height: "750", loading: "lazy", decoding: "async" }),
-        el("span", { class: "teacher-score", text: "IELTS " + t.ielts }),
+        el("img", { src: tc.portrait, alt: tc.name, width: "480", height: "750", loading: "lazy", decoding: "async" }),
+        el("div", { class: "teacher-scores" }, scores),
       ]),
       el("div", { class: "teacher-body" }, [
-        el("h3", { text: t.name }),
-        el("ul", {}, t.bio.map(function (b) { return el("li", { text: b }); })),
-        t.profile ? btn : null,
+        el("h3", { text: tc.name }),
+        el("ul", {}, tc.bio.map(function (b) { return el("li", { text: b }); })),
+        tc.profile ? btn : null,
       ]),
-    ]));
+    ]);
   });
 
+  // Phản hồi học viên: chỉ hiện bản đã xác minh; ?xem-mau=1 để xem trước bản nháp
+  var preview = /[?&]xem-mau=1\b/.test(window.location.search);
+  var all = window.TESTIMONIALS || [];
+  var shown = all.filter(function (x) { return x.verified || preview; });
+  if (shown.length) {
+    $("[data-testimonials-section]").hidden = false;
+    var anyDraft = shown.some(function (x) { return !x.verified; });
+    $("[data-sample-banner]").hidden = !anyDraft;
+    fill("[data-testimonials]", shown, function (x) {
+      var initial = x.verified && x.name ? x.name.trim().charAt(0).toUpperCase() : "?";
+      var avatar = x.photo
+        ? el("img", { class: "avatar", src: x.photo, alt: x.name, width: "56", height: "56", loading: "lazy" })
+        : el("span", { class: "avatar", "aria-hidden": "true", text: initial });
+      return el("figure", { class: "testimonial" + (x.verified ? "" : " is-sample") }, [
+        x.verified ? null : el("span", { class: "sample-stamp", text: "Nội dung mẫu · chưa xác minh" }),
+        el("div", { class: "testimonial-result" }, [
+          el("strong", { text: x.result }),
+          el("span", { text: x.goal }),
+        ]),
+        el("blockquote", {}, [icon("quote"), el("p", { text: x.quote })]),
+        el("figcaption", {}, [avatar, el("div", {}, [el("strong", { text: x.name }), el("span", { text: x.school })])]),
+      ]);
+    });
+  }
+
   // Các bước đăng ký
-  var steps = $("[data-steps]");
-  S.steps.forEach(function (s) {
-    steps.appendChild(el("li", {}, [el("strong", { text: s.title }), el("span", { text: s.text })]));
+  fill("[data-steps]", S.steps, function (s) {
+    return el("li", {}, [el("strong", { text: s.title }), el("span", { text: s.text })]);
   });
 
   // Xem hồ sơ (lightbox)
   var lb = $("#lightbox");
-  var lbImg = $("img", lb);
-  function openProfile(t) {
-    if (!lb || typeof lb.showModal !== "function") { window.open(t.profile, "_blank"); return; }
-    lbImg.src = t.profile;
-    lbImg.alt = "Hồ sơ " + t.name + ", IELTS " + t.ielts;
+  var lbImg = lb && $("img", lb);
+  function openProfile(tc) {
+    if (!lb || typeof lb.showModal !== "function") { window.open(tc.profile, "_blank"); return; }
+    lbImg.src = tc.profile;
+    lbImg.alt = "Hồ sơ " + tc.name;
     lb.showModal();
   }
   if (lb) {
@@ -131,4 +192,11 @@
   }
   toggle.addEventListener("click", function () { setNav(!nav.classList.contains("open")); });
   $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+
+  // Đổ bóng thanh điều hướng khi cuộn
+  var header = $(".site-header");
+  function onScroll() { header.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 })();
