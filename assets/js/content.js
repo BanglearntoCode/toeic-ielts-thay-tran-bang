@@ -21,11 +21,11 @@ window.SITE = {
     zaloLink: "https://zalo.me/0966402807",
     // Để trống "" nếu không muốn hiện nút gọi điện.
     phoneLink: "",
-    address: "274 Lạch Tray, Ngô Quyền, Hải Phòng",
+    address: "Số 5/274A Lạch Tray, Ngô Quyền, Hải Phòng",
     mapsLink:
-      "https://www.google.com/maps/search/?api=1&query=274+L%E1%BA%A1ch+Tray%2C+Ng%C3%B4+Quy%E1%BB%81n%2C+H%E1%BA%A3i+Ph%C3%B2ng",
+      "https://www.google.com/maps/search/?api=1&query=5%2F274A+L%E1%BA%A1ch+Tray%2C+Ng%C3%B4+Quy%E1%BB%81n%2C+H%E1%BA%A3i+Ph%C3%B2ng",
     mapsEmbed:
-      "https://maps.google.com/maps?q=274+L%E1%BA%A1ch+Tray%2C+Ng%C3%B4+Quy%E1%BB%81n%2C+H%E1%BA%A3i+Ph%C3%B2ng&z=16&output=embed",
+      "https://maps.google.com/maps?q=5%2F274A+L%E1%BA%A1ch+Tray%2C+Ng%C3%B4+Quy%E1%BB%81n%2C+H%E1%BA%A3i+Ph%C3%B2ng&z=16&output=embed",
   },
 
   // Phần đầu trang: thầy Trần Bằng là nhân vật chính.
@@ -68,7 +68,7 @@ window.SITE = {
     facts: [
       { label: "Lộ trình", value: "35 buổi, mỗi buổi 2 tiếng" },
       { label: "Sĩ số dự kiến", value: "20–30 học viên" },
-      { label: "Địa điểm học trực tiếp", value: "Số 5/274 Lạch Tray, Ngô Quyền, Hải Phòng" },
+      { label: "Địa điểm học trực tiếp", value: "Số 5/274A Lạch Tray, Ngô Quyền, Hải Phòng" },
     ],
     schedules: [
       { name: "Lịch 1", days: "Thứ 2 – 4 – 6", time: "20:00–22:00" },

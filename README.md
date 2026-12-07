@@ -1,6 +1,6 @@
 # IELTS/TOEIC Cùng thầy Trần Bằng 8.0/990
 
-Landing page giới thiệu các lớp tiếng Anh của Team IELTS 8.0 tại 274 Lạch Tray, Ngô Quyền, Hải Phòng.
+Landing page giới thiệu các lớp tiếng Anh của Team IELTS 8.0 tại Số 5/274A Lạch Tray, Ngô Quyền, Hải Phòng.
 
 Website tĩnh, chỉ gồm HTML, CSS và JavaScript thuần: không cần cài đặt, không dùng thư viện JavaScript hay API key. Font chữ Be Vietnam Pro tải miễn phí từ Google Fonts.
 
